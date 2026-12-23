@@ -1,0 +1,141 @@
+export interface GenreOption {
+  slug: string;
+  name: string;
+}
+
+/** Daftar lengkap genre Samehadaku (77 genre, diambil dari filter /anime/). */
+export const GENRES: GenreOption[] = [
+  { slug: "action", name: "Action" },
+  { slug: "adult-cast", name: "Adult Cast" },
+  { slug: "adventure", name: "Adventure" },
+  { slug: "anthropomorphic", name: "Anthropomorphic" },
+  { slug: "avant-garde", name: "Avant Garde" },
+  { slug: "boys-love", name: "Boys Love" },
+  { slug: "cgdct", name: "CGDCT" },
+  { slug: "childcare", name: "Childcare" },
+  { slug: "comedy", name: "Comedy" },
+  { slug: "crossdressing", name: "Crossdressing" },
+  { slug: "delinquents", name: "Delinquents" },
+  { slug: "detective", name: "Detective" },
+  { slug: "drama", name: "Drama" },
+  { slug: "ecchi", name: "Ecchi" },
+  { slug: "educational", name: "Educational" },
+  { slug: "erotica", name: "Erotica" },
+  { slug: "fantasy", name: "Fantasy" },
+  { slug: "gag-humor", name: "Gag Humor" },
+  { slug: "girls-love", name: "Girls Love" },
+  { slug: "gore", name: "Gore" },
+  { slug: "gourmet", name: "Gourmet" },
+  { slug: "harem", name: "Harem" },
+  { slug: "hentai", name: "Hentai" },
+  { slug: "high-stakes-game", name: "High Stakes Game" },
+  { slug: "historical", name: "Historical" },
+  { slug: "horror", name: "Horror" },
+  { slug: "idols-female", name: "Idols (Female)" },
+  { slug: "idols-male", name: "Idols (Male)" },
+  { slug: "isekai", name: "Isekai" },
+  { slug: "iyashikei", name: "Iyashikei" },
+  { slug: "josei", name: "Josei" },
+  { slug: "kids", name: "Kids" },
+  { slug: "love-polygon", name: "Love Polygon" },
+  { slug: "love-status-quo", name: "Love Status Quo" },
+  { slug: "magical-sex-shift", name: "Magical Sex Shift" },
+  { slug: "mahou-shoujo", name: "Mahou Shoujo" },
+  { slug: "martial-arts", name: "Martial Arts" },
+  { slug: "mecha", name: "Mecha" },
+  { slug: "medical", name: "Medical" },
+  { slug: "military", name: "Military" },
+  { slug: "music", name: "Music" },
+  { slug: "mystery", name: "Mystery" },
+  { slug: "mythology", name: "Mythology" },
+  { slug: "organized-crime", name: "Organized Crime" },
+  { slug: "otaku-culture", name: "Otaku Culture" },
+  { slug: "parody", name: "Parody" },
+  { slug: "performing-arts", name: "Performing Arts" },
+  { slug: "pets", name: "Pets" },
+  { slug: "psychological", name: "Psychological" },
+  { slug: "racing", name: "Racing" },
+  { slug: "reincarnation", name: "Reincarnation" },
+  { slug: "reverse-harem", name: "Reverse Harem" },
+  { slug: "romance", name: "Romance" },
+  { slug: "romantic-subtext", name: "Romantic Subtext" },
+  { slug: "samurai", name: "Samurai" },
+  { slug: "school", name: "School" },
+  { slug: "sci-fi", name: "Sci-Fi" },
+  { slug: "seinen", name: "Seinen" },
+  { slug: "shoujo", name: "Shoujo" },
+  { slug: "shounen", name: "Shounen" },
+  { slug: "showbiz", name: "Showbiz" },
+  { slug: "slice-of-life", name: "Slice of Life" },
+  { slug: "space", name: "Space" },
+  { slug: "sports", name: "Sports" },
+  { slug: "strategy-game", name: "Strategy Game" },
+  { slug: "super-power", name: "Super Power" },
+  { slug: "supernatural", name: "Supernatural" },
+  { slug: "survival", name: "Survival" },
+  { slug: "suspense", name: "Suspense" },
+  { slug: "team-sports", name: "Team Sports" },
+  { slug: "time-travel", name: "Time Travel" },
+  { slug: "urban-fantasy", name: "Urban Fantasy" },
+  { slug: "vampire", name: "Vampire" },
+  { slug: "video-game", name: "Video Game" },
+  { slug: "villainess", name: "Villainess" },
+  { slug: "visual-arts", name: "Visual Arts" },
+  { slug: "workplace", name: "Workplace" },
+];
+
+export const POPULAR_GENRE_SLUGS = [
+  "action",
+  "adventure",
+  "comedy",
+  "drama",
+  "fantasy",
+  "romance",
+  "isekai",
+  "shounen",
+  "school",
+  "slice-of-life",
+  "super-power",
+  "supernatural",
+  "sci-fi",
+  "mecha",
+  "sports",
+  "mystery",
+] as const;
+
+export const POPULAR_GENRES: GenreOption[] = POPULAR_GENRE_SLUGS.map((slug) => ({
+  slug,
+  name: genreName(slug) ?? slug,
+}));
+
+export function genreName(slug: string): string | undefined {
+  return GENRES.find((genre) => genre.slug === slug)?.name;
+}
+
+export const STATUS_TABS = [
+  { label: "Semua", value: "" },
+  { label: "Ongoing", value: "ongoing" },
+  { label: "Completed", value: "completed" },
+  { label: "Upcoming", value: "upcoming" },
+] as const;
+
+export const TYPE_OPTIONS = [
+  { value: "tv", label: "TV Series" },
+  { value: "movie", label: "Movie" },
+  { value: "ova", label: "OVA" },
+  { value: "ona", label: "ONA" },
+  { value: "special", label: "Special" },
+  { value: "bd", label: "BD" },
+  { value: "music", label: "Music" },
+  { value: "live action", label: "Live Action" },
+] as const;
+
+export const ORDER_OPTIONS = [
+  { value: "", label: "Bawaan" },
+  { value: "update", label: "Terakhir Update" },
+  { value: "latest", label: "Terbaru Ditambahkan" },
+  { value: "popular", label: "Populer" },
+  { value: "rating", label: "Rating Tertinggi" },
+  { value: "title", label: "Judul A-Z" },
+  { value: "titlereverse", label: "Judul Z-A" },
+] as const;
